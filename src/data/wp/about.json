@@ -46,7 +46,10 @@
     },
     {
       "type": "p",
-      "text": "I’m Jenna White. Many people have previously known me professionally as Jenna Barbosa, and as I’ve stepped into this new season of marriage and family, I’m also stepping into a rebrand under the name Jennarhae — a name created from my first and middle name that feels deeply personal to who I am and the heart behind my work."
+      "text": [
+        "I’m Jenna White.",
+        "Many people have previously known me professionally as Jenna Barbosa, and as I’ve stepped into this new season of marriage and family, I’m also stepping into a rebrand under the name Jennarhae — a name created from my first and middle name that feels deeply personal to who I am and the heart behind my work."
+      ]
     },
     {
       "type": "p",

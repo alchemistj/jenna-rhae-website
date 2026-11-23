@@ -69,7 +69,9 @@ function collect({ maxLines, withReviews }) {
     }
     for (const part of parts) {
       const t = norm(part);
-      if (t.length >= 25) out.push({ text: t, lines: parts.length > 1 ? null : lines });
+      // Labels and bylines under 25 characters are not paragraphs. A complete sentence still is,
+      // so a split after a short sentence ("I'm Jenna White.") stays visible to the parity check.
+      if (t.length >= 25 || /[.!?]["'”’)]*$/.test(t)) out.push({ text: t, lines: parts.length > 1 ? null : lines });
     }
   }
   return out;
