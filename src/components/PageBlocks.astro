@@ -55,7 +55,7 @@ let aboutSplits = 0;
 {
   onlyPlain && (
     <Section>
-      <div class="mx-auto max-w-[44rem]">
+      <div class="mx-auto max-w-[48rem]">
         <h1 class="mb-6">{lockHeading(page.h1 ?? "")}</h1>
         {page.blocks.map((block) => block.type === "plain" && <p class="soft italic">{block.text}</p>)}
       </div>
@@ -79,7 +79,7 @@ let aboutSplits = 0;
           return (
             <Section>
               {paras(block.text).map((text, i) => (
-                <p class:list={["soft mx-auto max-w-[44rem]", i > 0 && "mt-4"]}>{text}</p>
+                <p class:list={["soft mx-auto max-w-[48rem]", i > 0 && "mt-4"]}>{text}</p>
               ))}
             </Section>
           );
@@ -87,7 +87,7 @@ let aboutSplits = 0;
         case "quote":
           return (
             <Section>
-              <div class="mx-auto max-w-[44rem]">
+              <div class="mx-auto max-w-[48rem]">
                 <p class="mb-6 text-center font-display text-3xl font-bold leading-tight md:text-4xl">{block.quote}</p>
                 {block.paragraphs.map((text, i) => (
                   <p class:list={["soft", i < block.paragraphs.length - 1 && "mb-5"]} set:html={text} />
@@ -100,7 +100,7 @@ let aboutSplits = 0;
           return (
             <Section bg={block.bg}>
               <SectionHeader eyebrow={block.eyebrow} heading={block.heading} />
-              {block.intro && <p class="soft mx-auto mb-12 max-w-[44rem]">{block.intro}</p>}
+              {block.intro && <p class="soft mx-auto mb-12 max-w-[48rem]">{block.intro}</p>}
               <div class="grid items-stretch gap-5 md:grid-cols-2">
                 {block.cards.map((card) => {
                   const linked = linkedHref(card.href);
@@ -134,7 +134,7 @@ let aboutSplits = 0;
             <Section bg={block.bg}>
               <SectionHeader eyebrow={block.eyebrow} heading={block.heading} class="mb-8" />
               {paras(block.intro).map((text, i, all) => (
-                <p class:list={["soft mx-auto max-w-[44rem]", i > 0 && "mt-4", i === all.length - 1 && "mb-10"]}>{text}</p>
+                <p class:list={["soft mx-auto max-w-[48rem]", i > 0 && "mt-4", i === all.length - 1 && "mb-10"]}>{text}</p>
               ))}
               <ul class="mx-auto grid max-w-[44rem] gap-x-8 gap-y-3 md:grid-cols-2">
                 {block.items.map((item) => (
@@ -166,7 +166,7 @@ let aboutSplits = 0;
                       ))}
                     </TwoColumn>
                   ) : (
-                    <div class="mx-auto max-w-[44rem]">
+                    <div class="mx-auto max-w-[48rem]">
                       <h2 class="heading-rule mb-5">{lockHeading(item.heading)}</h2>
                       {item.paragraphs.map((text, i) => (
                         <p class:list={["soft", i < item.paragraphs.length - 1 && "mb-4"]} set:html={text} />
@@ -262,7 +262,7 @@ let aboutSplits = 0;
         case "faq":
           return (
             <Section bg={block.bg}>
-              <div class="mx-auto max-w-[44rem]">
+              <div class="mx-auto max-w-[48rem]">
                 <SectionHeader eyebrow={block.eyebrow} heading={block.heading} class="mb-8" />
                 <Faq items={block.items} />
                 {block.ctaLabel && (
