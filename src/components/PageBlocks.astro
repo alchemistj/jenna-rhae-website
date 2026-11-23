@@ -9,7 +9,7 @@ import type { PageData } from "../data/types";
 import { getImageMeta } from "../lib/images";
 import { isPublished } from "../lib/routeRegistry";
 import { isContactHref } from "../lib/measurement/contactHref";
-import { lockHeading } from "../lib/heading";
+import { lockHeading, lockState } from "../lib/heading";
 import Section from "./Section.astro";
 import SectionHeader from "./SectionHeader.astro";
 import TwoColumn from "./TwoColumn.astro";
@@ -289,7 +289,7 @@ let aboutSplits = 0;
                         <span class="text-accent" aria-hidden="true">
                           •
                         </span>
-                        <span>{item}</span>
+                        <span>{lockState(item)}</span>
                       </li>
                     ))}
                   </ul>

@@ -32,14 +32,13 @@ const slugs = PAGES.map((p) => p.slug).filter((s) => existsSync(path.join("sourc
 const EDITS = JSON.parse(readFileSync("scripts/qa/paragraph-edits.json", "utf8"));
 const applyEdits = (t) => EDITS.replace.reduce((acc, e) => (e.regex ? acc.replace(new RegExp(e.from), e.to) : acc.split(e.from).join(e.to)), t);
 const MAX_LINES = 4;
-const MIN_CHARS = 25; // shorter fragments are labels, not paragraphs
 
 // Runs in the page: the paragraphs of the main content, split on blank lines (<br><br>).
 function collect({ maxLines, withReviews }) {
   const CHROME = "header, footer, nav, form, .mobile-bar, [data-region=header], [data-region=footer], #tve_header_wrapper, #tve_footer_wrapper, .thrv_header, .thrv_footer, .site-header, .site-footer, .trust-bar, [data-skip-paragraphs]";
   // Reviews are customers' words: they count for parity (not dropped or merged) but not for the length rule.
   const SKIP = withReviews ? CHROME : CHROME + ", .review-band, .b2-quotes, .quote, blockquote, [class*=review], [class*=testimonial]";
-  const norm = (t) => t.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, "-").replace(/ /g, " ").replace(/\s+/g, " ").trim();
+  const norm = (t) => t.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, "-").replace(/\u00A0/g, " ").replace(/\s+/g, " ").trim();
   const out = [];
   for (const p of document.querySelectorAll("p")) {
     if (p.closest(SKIP)) continue;

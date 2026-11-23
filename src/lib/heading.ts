@@ -5,3 +5,8 @@ export function lockHeading(text: string): string {
     .replace(/Jenna White/g, "Jenna\u00A0White")
     .replace(/Kansas City MO/g, "Kansas\u00A0City\u00A0MO");
 }
+
+/** Keep a trailing two-letter state code on the same line as its city. */
+export function lockState(text: string): string {
+  return text.replace(/, ([A-Z]{2})$/, ",\u00A0$1");
+}
