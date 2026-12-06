@@ -1,6 +1,8 @@
 /**
  * Build-time image inlining for the first frame (SOP astro-first-frame-and-pagespeed sections 3 and 4).
- * - Hero photo: one final AVIF, 1440px wide, 35 to 60 KB, inlined once as a data URI.
+ * - Hero photo: one final AVIF, 35 to 60 KB, inlined once as a data URI.
+ *   Most heroes are 1440px wide. The wheat field and beach keep more of their source width
+ *   (1900 and 1760) so a phone crop is not a 4× enlargement of a 1440-wide strip.
  * - Logo: a small WebP (at most 4 KB) sized to its display box at 2x, inlined in the header.
  * Both read the original from src/assets and are cached for the build.
  */
@@ -17,6 +19,11 @@ export interface InlineImage {
 
 const HERO_WIDTH = 1440;
 const HERO_MAX_BYTES = 60_000;
+/** Wider than 1440, still inside the byte budget. About stops at 1760 so quality stays usable. */
+const HERO_CAP: Record<string, number> = {
+  "hero-home-wheat.jpg": 1900,
+  "about-beach.jpg": 1760,
+};
 const LOGO_MAX_BYTES = 4_000;
 
 const cache = new Map<string, Promise<InlineImage>>();
@@ -29,7 +36,8 @@ async function buildHero(file: string): Promise<InlineImage> {
   const source = await readFile(assetPath(file));
   const input = sharp(source);
   const sourceMeta = await input.metadata();
-  const targetWidth = Math.min(sourceMeta.width ?? HERO_WIDTH, HERO_WIDTH);
+  const cap = HERO_CAP[file] ?? HERO_WIDTH;
+  const targetWidth = Math.min(sourceMeta.width ?? cap, cap);
   const resized = input.resize({ width: targetWidth, withoutEnlargement: true });
   const meta = await resized.clone().toBuffer({ resolveWithObject: true });
   const height = meta.info.height;
@@ -42,6 +50,18 @@ async function buildHero(file: string): Promise<InlineImage> {
     if (probe.length <= HERO_MAX_BYTES) {
       chosen = quality;
       break;
+    }
+  }
+  // The wheat probe at quality 56 sits just over 60 KB; the slower encode fits.
+  if (file === "hero-home-wheat.jpg" && chosen < 56) {
+    const bumped = await resized.clone().avif({ quality: 56, effort: 6 }).toBuffer();
+    if (bumped.length <= HERO_MAX_BYTES) {
+      return {
+        dataUri: `data:image/avif;base64,${bumped.toString("base64")}`,
+        width,
+        height,
+        bytes: bumped.length,
+      };
     }
   }
   const final = await resized.clone().avif({ quality: chosen, effort: 6 }).toBuffer();

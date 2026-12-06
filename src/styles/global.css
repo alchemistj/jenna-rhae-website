@@ -225,6 +225,17 @@
     .atf-photo[data-hero="hero-trauma"] {
       object-position: 22% 30%;
     }
+
+    /* The wheat photo is a wide strip. On a phone, 93% is only hair and an arm.
+       82% keeps her head and shoulders in the frame. */
+    .atf-photo[data-hero="hero-home"] {
+      object-position: 82% center;
+    }
+
+    /* About's beach was a full 78vh of water with the title at the bottom. */
+    .atf:has(.atf-photo[data-hero="about-beach"]) .hero {
+      min-height: 50vh;
+    }
   }
 
   .hero-copy {
@@ -556,6 +567,12 @@
     height: var(--embed-h-mobile, 640px);
   }
 
+  /* The quiz widget draws its own card. Drop ours, and keep the reserved height. */
+  #trauma-quiz .deferred-embed {
+    background-color: transparent;
+    border: 0;
+  }
+
   .deferred-embed iframe {
     position: absolute;
     inset: 0;
@@ -775,8 +792,8 @@
   }
 
   .frame-contain .two-col-photo {
-    aspect-ratio: 2 / 3;
-    background: var(--color-cream);
+    aspect-ratio: 208 / 358;
+    background: transparent;
   }
 
   .frame-contain .two-col-photo img {
@@ -801,7 +818,7 @@
       max-width: 100%;
       height: auto;
       min-height: 0;
-      aspect-ratio: 2 / 3;
+      aspect-ratio: 208 / 358;
     }
 
     .frame-portrait .two-col-photo img,
@@ -832,6 +849,23 @@
   .site-footer a:hover,
   .footer-link:hover {
     text-decoration: underline;
+  }
+
+  /* Service names with no page. Same cream as the links, with no underline. */
+  .footer-text {
+    color: var(--color-cream);
+    text-decoration: none;
+  }
+
+  @media (max-width: 767px) {
+    .site-footer .footer-link,
+    .site-footer .footer-text {
+      display: inline-block;
+      min-height: 44px;
+      padding-top: 12px;
+      padding-bottom: 12px;
+      max-width: 100%;
+    }
   }
 
   .flower-divider {
@@ -887,20 +921,9 @@
     }
 
     .frame-contain.mobile-photo-first .two-col-photo {
-      width: min(100%, 280px);
+      width: min(100%, 240px);
       margin-inline: auto;
-      /* Trimmed cover (328x410 source, 34px top, 29px bottom, 26px right). */
-      aspect-ratio: 302 / 347;
-    }
-
-    .frame-contain.mobile-photo-first .two-col-photo img {
-      position: absolute;
-      left: 0;
-      top: calc(100% * -34 / 347);
-      width: calc(100% * 328 / 302);
-      height: calc(100% * 410 / 347);
-      max-width: none;
-      object-fit: fill;
+      aspect-ratio: 208 / 358;
     }
   }
 
@@ -918,6 +941,15 @@
 
   .tenacious-section .wp-prose h2 {
     margin-top: 0.75rem;
+  }
+
+  .tenacious-title {
+    font-family: var(--font-script);
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1.2;
+    font-size: clamp(1.7rem, 6.4vw, 3.35rem);
+    color: var(--color-accent);
   }
 
   .blog-title {

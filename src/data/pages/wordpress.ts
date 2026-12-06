@@ -178,6 +178,7 @@ function buildAbout(doc: WpDoc): PageData {
       split(facts, [toRun(heading), toRun(list), ...paragraphs.slice(6).flatMap(toRuns)], "right", {
         frame: "portrait",
       }),
+      { type: "final-band" },
     ],
   };
 }

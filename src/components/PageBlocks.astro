@@ -283,13 +283,11 @@ let aboutSplits = 0;
                   <p class:list={["soft", i > 0 && "mt-4", block.list && i === all.length - 1 && "mb-8"]}>{text}</p>
                 ))}
                 {block.list && (
-                  <ul class="mx-auto grid max-w-[44rem] grid-cols-2 gap-x-6 gap-y-2">
+                  <ul class="mx-auto grid max-w-[44rem] grid-cols-1 gap-x-6 gap-y-2 md:grid-cols-2">
                     {block.list.map((item) => (
-                      <li class="flex gap-2">
-                        <span class="text-accent" aria-hidden="true">
-                          •
-                        </span>
-                        <span>{lockState(item)}</span>
+                      <li class="flex items-start gap-2">
+                        <Icon name="check" size={20} class="mt-0.5 shrink-0 text-charcoal" />
+                        <span class="whitespace-nowrap">{lockState(item)}</span>
                       </li>
                     ))}
                   </ul>
@@ -379,7 +377,7 @@ let aboutSplits = 0;
                 objectPosition={block.objectPosition}
                 frame={block.frame}
               >
-                {tenacious && page.h1 && <h1 class="mb-4">{lockHeading(page.h1)}</h1>}
+                {tenacious && page.h1 && <h1 class="tenacious-title mb-4">{lockHeading(page.h1)}</h1>}
                 <WpRuns runs={block.runs} />
               </TwoColumn>
             </Section>
