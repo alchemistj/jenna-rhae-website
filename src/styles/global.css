@@ -26,6 +26,8 @@
   --content-pad: 24px;
   --header-h: 72px;
   --bar-h: 72px;
+  /* Space between the 900px section and the centered 48rem text column. Zero when the section is narrower. */
+  --column-inset: max(0px, (min(100vw - 2 * var(--content-pad), var(--content-max)) - 48rem) / 2);
 }
 
 @layer base {
@@ -164,14 +166,14 @@
       transform: scaleX(-1);
     }
 
-    .atf[data-mirror="true"] .hero-copy {
-      max-width: 36rem;
+    /* Trauma and Kansas City keep the left edge of the 48rem column, and a shorter
+       line so the right edge stays where it was: clear of the person in the photo. */
+    .atf[data-mirror="true"] .hero-copy > * {
+      max-width: calc(36rem - var(--column-inset));
     }
 
-    /* Kansas City stays full-width cover. The copy stops short of the woman on the right.
-       35rem keeps every line at least 48px clear of her face at 1024, where 36rem does not. */
-    .atf:has(.atf-photo[data-hero="hero-kc"]) .hero-copy {
-      max-width: 35rem;
+    .atf:has(.atf-photo[data-hero="hero-kc"]) .hero-copy > * {
+      max-width: calc(35rem - var(--column-inset));
     }
 
     /* Contact's second subtitle crosses the mug rim. Hold the scrim dark through that
@@ -238,8 +240,11 @@
     }
   }
 
+  /* Same 48rem column as the body paragraphs, centered in the section. */
   .hero-copy {
-    max-width: 44rem;
+    width: min(100%, 48rem);
+    margin-left: auto;
+    margin-right: auto;
   }
 
   .hero {
@@ -669,7 +674,7 @@
   /* WordPress body. Large photos sit beside the text on desktop; small icons stay small. */
   .wp-prose {
     display: flow-root;
-    max-width: 44rem;
+    max-width: 48rem;
     margin-left: auto;
     margin-right: auto;
   }
@@ -693,7 +698,24 @@
 
   .wp-prose ul,
   .wp-prose ol {
-    margin: 0 0 1rem 1.25rem;
+    margin: 0 0 1rem;
+    padding-left: 1.25rem;
+  }
+
+  /* The marker may hang beside the paragraph. Below 900px the page padding is only 24px, so it stays inside. */
+  @media (min-width: 900px) {
+    .wp-prose ul,
+    .wp-prose ol {
+      margin-left: -1.25rem;
+    }
+
+    .hang-marks > li:nth-child(odd) > :first-child {
+      margin-left: calc(-20px - 0.75rem);
+    }
+
+    .hang-marks > li.gap-2:nth-child(odd) > :first-child {
+      margin-left: calc(-20px - 0.5rem);
+    }
   }
 
   .wp-prose ul {
@@ -950,6 +972,14 @@
     line-height: 1.2;
     font-size: clamp(1.7rem, 6.4vw, 3.35rem);
     color: var(--color-accent);
+  }
+
+  .blog-title,
+  .post-header h1,
+  .post-header > p {
+    width: min(100%, 48rem);
+    margin-left: auto;
+    margin-right: auto;
   }
 
   .blog-title {
