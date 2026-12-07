@@ -42,6 +42,7 @@ interface WpDoc {
     title: string;
     listingDate: string | null;
     excerpt: string;
+    listExcerpt: string;
     publishedDate: string;
     onLiveListing: boolean;
     featuredImage: WpImage;
@@ -140,7 +141,9 @@ describe("WordPress copy in the built pages", () => {
     for (const post of blog.posts ?? []) {
       const shownDate = post.listingDate ?? formatWpDate(post.publishedDate);
       expect(text, post.url).toContain(normalize(post.title));
-      expect(text, post.url).toContain(normalize(markdownToText(post.excerpt)));
+      expect(text, post.url).toContain(normalize(markdownToText(post.listExcerpt)));
+      expect(text, post.url).not.toContain("[…]");
+      expect(text, post.url).not.toContain("[...]");
       expect(text, post.url).toContain(shownDate);
       if (post.listingDate != null) expect(formatWpDate(post.publishedDate)).toBe(post.listingDate);
       expect(html, post.url).toContain(`href="${post.url}"`);
@@ -169,6 +172,11 @@ describe("WordPress copy in the built pages", () => {
     expect(home).toContain('href="/tenacious-grace/"');
     expect(home).toContain('href="/free-trauma-test/"');
     expect(home).toContain('href="/about/"');
+    const blank = home.match(/target="_blank"/g) ?? [];
+    expect(blank).toHaveLength(1);
+    const cohort = home.match(/<a\b[^>]*href="https:\/\/freedom\.jennarhae\.com\/stability"[^>]*>/)?.[0] ?? "";
+    expect(cohort).toContain('target="_blank"');
+    expect(cohort).toContain('rel="noopener noreferrer"');
     const book = readPage("/tenacious-grace/");
     expect(book).toContain('href="https://amzn.to/2UaJEaO"');
     expect(book).toContain('target="_blank"');

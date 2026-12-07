@@ -14,7 +14,8 @@ const page = {
   },
   hero: {
     image: "hero-kc",
-    imageAlt: "Two women in conversation at a Kansas City coffee shop — Christian life coaching with Jenna White",
+    imageAlt: "Two women talking over coffee",
+    objectPosition: "center 40%",
     eyebrow: "Kansas City, MO",
     title: "Christian Life Coach in Kansas City MO — Jenna White",
     subtitleBold:
@@ -57,14 +58,17 @@ const page = {
         {
           heading: "Why Work With a Christian Life Coach in Kansas City?",
           paragraphs: [
-            "For many women, the healing journey feels more grounded when it happens in person — face to face, in a space that feels safe and unhurried. Jenna is Kansas City-based and available to meet locally with clients who want that kind of connection.",
+            "For many women, the healing journey feels more grounded when it happens in person — face to face, in a space that feels safe and unhurried.",
+            "Jenna is Kansas City-based and available to meet locally with clients who want that kind of connection.",
             "There is no office pressure, no clinical environment. Just an honest conversation about where you are and where you want to go.",
             "Kansas City has no shortage of therapists and coaches — but faith-integrated coaching that specifically addresses survival mode, nervous system healing, and Biblical identity is a distinct lane.",
             "Jenna brings credentialed training (MA, Certified Biblical Counselor, Light University) alongside a deeply personal understanding of the exhaustion her clients carry.",
           ],
           image: {
-            image: "jenna",
+            image: "jenna-portrait",
             alt: "Jenna White — Christian Life Coach available in Kansas City, MO",
+            objectPosition: "center 18%",
+            frame: "portrait",
           },
         },
         {
@@ -91,11 +95,17 @@ const page = {
       items: [
         {
           title: "She's Here — Not Just Online",
-          body: "Jenna is Kansas City-based and genuinely available for in-person sessions. This isn't a national brand with a local landing page. She lives here, coaches here, and meets clients here.",
+          body: [
+            "Jenna is Kansas City-based and genuinely available for in-person sessions.",
+            "This isn't a national brand with a local landing page. She lives here, coaches here, and meets clients here.",
+          ],
         },
         {
           title: "Credentialed Faith-Integrated Coaching",
-          body: "MA, Certified Biblical Counselor, AACC Light University, Lindenwood University, Missouri Baptist University. Jenna brings both academic training and deep personal faith to every session.",
+          body: [
+            "MA, Certified Biblical Counselor, AACC Light University, Lindenwood University, Missouri Baptist University.",
+            "Jenna brings both academic training and deep personal faith to every session.",
+          ],
         },
         {
           title: "The Pace Is Yours",
@@ -168,6 +178,7 @@ const page = {
         { title: "Free Consultation Call", linkLabel: "Book Now →", href: "book" },
       ],
     },
+    { type: "final-band" },
   ],
 } satisfies PageData;
 

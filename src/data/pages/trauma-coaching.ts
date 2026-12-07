@@ -12,7 +12,9 @@ const page = {
   },
   hero: {
     image: "hero-trauma",
-    imageAlt: "Woman seated near a window in soft light — trauma recovery coaching with Jenna White",
+    imageAlt: "Woman seated near a window in soft light",
+    objectPosition: "center 30%",
+    mirror: true,
     eyebrow: "Trauma Recovery Coaching",
     title: "Trauma Recovery Coach — Jenna White",
     subtitleBold: "Your body learned survival to protect you. Now it can gently learn safety.",
@@ -104,7 +106,10 @@ const page = {
         },
         {
           title: "Trauma-Informed Means the Pace Is Yours",
-          body: "Trauma-informed coaching does not push, pressure, or perform healing on a schedule. Sessions are paced to what your nervous system can hold — not what looks like progress from the outside.",
+          body: [
+            "Trauma-informed coaching does not push, pressure, or perform healing on a schedule.",
+            "Sessions are paced to what your nervous system can hold — not what looks like progress from the outside.",
+          ],
         },
         {
           title: "Faith Is a Feature, Not a Filter",
@@ -173,6 +178,7 @@ const page = {
         { title: "Free Consultation Call", linkLabel: "Book Now →", href: "book" },
       ],
     },
+    { type: "final-band" },
   ],
 } satisfies PageData;
 
