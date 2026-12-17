@@ -7,6 +7,7 @@
 import { Image } from "astro:assets";
 import type { PageData } from "../data/types";
 import { getImageMeta } from "../lib/images";
+import { showPostDates } from "../data/site";
 import { isPublished } from "../lib/routeRegistry";
 import { isContactHref } from "../lib/measurement/contactHref";
 import { lockHeading, lockState } from "../lib/heading";
@@ -418,7 +419,7 @@ let aboutSplits = 0;
                         />
                       </div>
                       <div class="blog-card-copy">
-                        <p class="text-sm">{post.date}</p>
+                        {showPostDates && <p class="text-sm">{post.date}</p>}
                         <h2>
                           <a href={post.href}>{lockHeading(post.title)}</a>
                         </h2>
@@ -440,8 +441,8 @@ let aboutSplits = 0;
               <div class="post-header">
                 <h1>{lockHeading(page.h1 ?? "")}</h1>
                 <p class="soft">
-                  {block.date}
-                  {" · "}
+                  {showPostDates && block.date}
+                  {showPostDates && " · "}
                   {block.readingTime}
                   {" · "}
                   {block.authorName}

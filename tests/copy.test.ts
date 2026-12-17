@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { pages } from "../src/data/pages";
 import * as site from "../src/data/site";
-import { legalFinal } from "../src/data/site";
+import { legalFinal, showPostDates } from "../src/data/site";
 import { collectStrings, decodeEntities, NON_COPY_KEYS, normalize, readPage, textOf } from "./helpers";
 
 /**
@@ -17,6 +17,8 @@ function check(strings: { key: string; value: string }[], html: string) {
     if (NON_COPY_KEYS.has(key)) continue;
     // Item 18 replaces the hand-typed wordmark with the butterfly logo. The string stays in site.ts.
     if (key === "wordmark") continue;
+    // Post dates are hidden while showPostDates is false (Josh, Dec 17 2026).
+    if (!showPostDates && key === "date") continue;
     if (!legalFinal && (key === "smsFieldLabel" || key === "lead")) continue;
     const shown = key === "copyright" ? value.replace(/\b20\d{2}\b/, String(new Date().getFullYear())) : value;
     const plain = normalize(shown.replace(/<[^>]+>/g, ""));

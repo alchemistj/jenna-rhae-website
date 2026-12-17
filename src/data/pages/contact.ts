@@ -69,11 +69,6 @@ const page = {
         },
       ],
     },
-    {
-      type: "final-cta",
-      quote: "“You don't need to have it figured out. You just need to take one step.”",
-      ctaLabel: "Book Your Free Consultation Call",
-    },
     { type: "final-band" },
   ],
   form: {

@@ -11,6 +11,9 @@ export const brand = {
   logoAlt: "JennaRhae — Jenna White, Christian Life Coach",
 };
 
+/** Blog post dates stay hidden on the page (Josh, Dec 17 2026). Schema dates are unchanged. */
+export const showPostDates = false;
+
 export const bookLabel = "Book a Free Consultation Call";
 
 /**
@@ -65,9 +68,6 @@ export const footer = {
   serving: [
     "Online — Nationwide",
     "Kansas City, MO",
-    "St. Louis, MO",
-    "Springfield, MO",
-    "Columbia, MO",
     "Women in Survival Mode",
     "Faith-Integrated Healing",
     "Trauma Recovery",

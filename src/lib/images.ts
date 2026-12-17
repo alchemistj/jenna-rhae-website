@@ -3,6 +3,8 @@ import heroHome from "../assets/hero-home-wheat.jpg";
 import aboutBeach from "../assets/about-beach.jpg";
 import heroTrauma from "../assets/hero-trauma.jpg";
 import heroKc from "../assets/hero-kc.jpg";
+import heroKcJenna from "../assets/hero-kc-jenna.jpg";
+import heroTraumaJenna from "../assets/hero-trauma-jenna.jpg";
 import heroContact from "../assets/hero-contact.jpg";
 import faithCoffeeBible from "../assets/faith-coffee-bible.jpg";
 import jenna from "../assets/jenna.jpg";
@@ -29,6 +31,8 @@ export const images = {
   "about-beach": aboutBeach,
   "hero-trauma": heroTrauma,
   "hero-kc": heroKc,
+  "hero-kc-jenna": heroKcJenna,
+  "hero-trauma-jenna": heroTraumaJenna,
   "hero-contact": heroContact,
   "faith-coffee-bible": faithCoffeeBible,
   jenna,

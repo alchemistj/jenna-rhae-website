@@ -123,8 +123,8 @@ const page = {
     {
       type: "team",
       bg: "gold",
-      eyebrow: "Our Team",
-      heading: "Meet Your Coaches",
+      eyebrow: "Your Coach",
+      heading: "Meet Your Coach",
       members: [
         {
           name: "Jenna White, MA",

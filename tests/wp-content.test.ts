@@ -6,6 +6,7 @@ import { QUIZ_URL } from "../src/lib/site";
 import { filenameLikeAlt, resolveAlt } from "../src/lib/wpAlt";
 import { formatWpDate } from "../src/lib/wpDate";
 import { ROOT, allPageHtml, normalize, readPage, textOf } from "./helpers";
+import { showPostDates } from "../src/data/site";
 
 const WP = path.join(ROOT, "src", "data", "wp");
 
@@ -144,7 +145,8 @@ describe("WordPress copy in the built pages", () => {
       expect(text, post.url).toContain(normalize(markdownToText(post.listExcerpt)));
       expect(text, post.url).not.toContain("[…]");
       expect(text, post.url).not.toContain("[...]");
-      expect(text, post.url).toContain(shownDate);
+      if (showPostDates) expect(text, post.url).toContain(shownDate);
+      else expect(text, post.url).not.toContain(shownDate);
       if (post.listingDate != null) expect(formatWpDate(post.publishedDate)).toBe(post.listingDate);
       expect(html, post.url).toContain(`href="${post.url}"`);
       expect(sitemap).toContain(`https://jennarhae.com${post.url}`);

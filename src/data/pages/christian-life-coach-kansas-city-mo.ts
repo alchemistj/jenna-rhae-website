@@ -10,12 +10,12 @@ const page = {
     ogTitle: "Christian Life Coach in Kansas City MO — Jenna White | JennaRhae",
     ogDescription:
       "In-person and online faith-integrated coaching for Kansas City women ready to leave survival mode behind.",
-    ogImage: "hero-kc",
+    ogImage: "hero-kc-jenna",
   },
   hero: {
-    image: "hero-kc",
-    imageAlt: "Two women talking over coffee",
-    objectPosition: "center 40%",
+    image: "hero-kc-jenna",
+    imageAlt: "Jenna White laughing with her dog",
+    objectPosition: "72% 40%",
     eyebrow: "Kansas City, MO",
     title: "Christian Life Coach in Kansas City MO — Jenna White",
     subtitleBold:
