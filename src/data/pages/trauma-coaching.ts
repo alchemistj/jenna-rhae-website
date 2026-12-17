@@ -8,13 +8,12 @@ const page = {
     description:
       "Jenna White is a trauma-informed Christian life coach and Certified Biblical Counselor helping women break free from survival patterns. Online nationwide. Book a free consultation.",
     ogDescription: "Faith-integrated, trauma-informed coaching for women ready to leave survival mode behind.",
-    ogImage: "hero-trauma",
+    ogImage: "hero-trauma-jenna",
   },
   hero: {
-    image: "hero-trauma",
-    imageAlt: "Woman seated near a window in soft light",
-    objectPosition: "center 30%",
-    mirror: true,
+    image: "hero-trauma-jenna",
+    imageAlt: "Jenna White smiling by a fireplace",
+    objectPosition: "76% 30%",
     eyebrow: "Trauma Recovery Coaching",
     title: "Trauma Recovery Coach — Jenna White",
     subtitleBold: "Your body learned survival to protect you. Now it can gently learn safety.",
@@ -72,7 +71,7 @@ const page = {
           ],
           image: {
             image: "faith-coffee-bible",
-            alt: "Faith-integrated trauma recovery coaching with Jenna White",
+            alt: "Open Bible, journal and coffee on a wooden table",
           },
         },
         {
