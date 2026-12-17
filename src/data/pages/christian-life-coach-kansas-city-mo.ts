@@ -15,7 +15,7 @@ const page = {
   hero: {
     image: "hero-kc-jenna",
     imageAlt: "Jenna White laughing with her dog",
-    objectPosition: "72% 40%",
+    objectPosition: "78% 40%",
     eyebrow: "Kansas City, MO",
     title: "Christian Life Coach in Kansas City MO — Jenna White",
     subtitleBold:
